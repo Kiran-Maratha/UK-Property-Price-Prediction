@@ -73,6 +73,13 @@ match type_info:
     case 'Other':
         type_o = True
 
+user_price = st.number_input(
+    'Enter Asking Property Price (£)',
+    min_value=0,
+    value=200000,
+    step=5000
+)
+
 if st.button('Predict Property Price'):
     user_input = pd.DataFrame({
         'new_build': [new_build],
@@ -89,15 +96,63 @@ if st.button('Predict Property Price'):
         'reference_date': [reference_date],
     })
 
-    prediction = model.predict(user_input)
+    prediction = model.predict(user_input)[0]
+
+    lower_limit = prediction * 0.80
+    upper_limit = prediction * 1.20
 
     st.subheader("UK Property Prediction Result")
-    
+
     col1, col2 = st.columns(2)
+
     with col1:
-        st.text(f'{prediction[0]: .2f} £')
+        st.metric(
+            "Predicted Property Price",
+            f"£{prediction:,.2f}"
+        )
+
     with col2:
-        st.text(f'MAPE 30.76%')
+        st.metric(
+            "Asking Property Price",
+            f"£{user_price:,.2f}"
+        )
+
+    st.write("---")
+
+    st.subheader("Property Price Evaluation")
+
+    if lower_limit <= user_price <= upper_limit:
+        st.success("Fair Price")
+        st.write(
+            f"The asking price is within the acceptable "
+            f"20% range of the predicted price."
+        )
+
+    elif user_price > upper_limit:
+        st.error("Overpriced")
+
+        difference = user_price - prediction
+        percentage = (difference / prediction) * 100
+
+        st.write(
+            f"The asking price is {percentage:.2f}% higher "
+            f"than the predicted price."
+        )
+
+    else:
+        st.warning("Underpriced")
+
+        difference = prediction - user_price
+        percentage = (difference / prediction) * 100
+
+        st.write(
+            f"The asking price is {percentage:.2f}% lower "
+            f"than the predicted price."
+        )
+
+    st.write("---")
+
+    st.caption("Model MAPE: 30.76%")
     
     # print(prediction)
     # st.text(prediction)
