@@ -18,9 +18,11 @@ st.text('You can you our prediction model, that was trained on UK Property Price
 st.markdown("""
     1. Dataset is licensed under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
     2. Dataset can be found on [UK House Price Prediction dataset 2015 to 2024](https://www.kaggle.com/datasets/swarupsudulaganti/uk-house-price-prediction-dataset-2015-to-2024)
-    3. Random Forest Regressor is our model, which was choosen using doing 5 fold cross validation 
+    3. Contains HM Land Registry data © Crown copyright and database right 2021. This data is licensed under the Open Government Licence v3.0.
+    [Price Paid Data](https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads#using-or-publishing-our-price-paid-data)
+    4. Random Forest Regressor is our model, which was choosen using doing 5 fold cross validation 
     ### Warning 
-    1. This model has 28.85% Accuracy Rate while in testing
+    1. This model has 30.76% Accuracy Rate while in testing
     2. Be sure to do market research before any investment
     3. This website or any person associated with developing of this site is not liable for any investment make using the data or the result
     """)
@@ -95,7 +97,7 @@ if st.button('Predict Property Price'):
     with col1:
         st.text(f'{prediction[0]: .2f} £')
     with col2:
-        st.text(f'MAPE 28.85%')
+        st.text(f'MAPE 30.76%')
     
     # print(prediction)
     # st.text(prediction)
