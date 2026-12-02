@@ -125,7 +125,7 @@ if st.button('Predict Property Price'):
         st.success("Fair Price")
         st.write(
             f"The asking price is within the acceptable "
-            f"20% range of the predicted price."
+            f"5% range of the predicted price."
         )
 
     elif user_price > upper_limit:
