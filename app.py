@@ -98,8 +98,8 @@ if st.button('Predict Property Price'):
 
     prediction = model.predict(user_input)[0]
 
-    lower_limit = prediction * 0.80
-    upper_limit = prediction * 1.20
+    lower_limit = prediction * 0.95
+    upper_limit = prediction * 1.15
 
     st.subheader("UK Property Prediction Result")
 
